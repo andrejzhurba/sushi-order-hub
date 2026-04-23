@@ -19,6 +19,19 @@ import img4 from "@/assets/image-4.png";
 import img5_1 from "@/assets/image-5 (1).png";
 import img5_8 from "@/assets/image-5 (8).png";
 import img5 from "@/assets/image-5.png";
+import img1_10 from "@/assets/image-1 (10).png";
+import img2_10 from "@/assets/image-2 (10).png";
+import img3_10 from "@/assets/image-3 (10).png";
+import img4_10 from "@/assets/image-4 (10).png";
+import img1_11 from "@/assets/image-1 (11).png";
+import img2_11 from "@/assets/image-2 (11).png";
+import img3_11 from "@/assets/image-3 (11).png";
+import img4_11 from "@/assets/image-4 (11).png";
+import img1_13 from "@/assets/image-1 (13).png";
+import img2_13 from "@/assets/image-2 (13).png";
+import img3_13 from "@/assets/image-3 (13).png";
+import img4_13 from "@/assets/image-4 (13).png";
+import img5_9 from "@/assets/image-5 (9).png";
 
 export type CategorySlug = "roli" | "seti" | "gunkani" | "zapecheni" | "supy" | "napoyi";
 
@@ -74,6 +87,22 @@ const rollImages: Record<string, string> = {
   "Спайсі тунець": img5_1,
   "Спайсі лосось": img5_8,
   "Спайсі краб": img5,
+  "Дракон": img1_10,
+  "Зелений дракон": img2_10,
+  "Червоний дракон": img3_10,
+  "Бонзай": img4_10,
+  "Філадельфія класік": img4_11,
+  "Філадельфія люкс": img1_11,
+  "Каліфорнія з крабом": img2_11,
+  "Каліфорнія з лососем": img3_11,
+};
+
+const setImages: Record<string, string> = {
+  "Філадельфія сет": img3_13,
+  "Драйв сет": img4_13,
+  "Сет Лосось": img5_9,
+  "Темпура сет": img1_13,
+  "Каліфорнія сет": img2_13,
 };
 
 // ~100 demo products. Easy to edit later from admin/Woo.
@@ -176,7 +205,7 @@ const raw: Array<Omit<Product, "id" | "image"> & { image?: string }> = [
 export const products: Product[] = raw.map((p, i) => ({
   ...p,
   id: `${p.category}-${i + 1}`,
-  image: p.image ?? (p.category === "roli" && rollImages[p.name] ? rollImages[p.name] : categoryImage[p.category]),
+  image: p.image ?? (p.category === "roli" && rollImages[p.name] ? rollImages[p.name] : p.category === "seti" && setImages[p.name] ? setImages[p.name] : categoryImage[p.category]),
 }));
 
 export const popularProducts = products.filter((p) => p.popular);
