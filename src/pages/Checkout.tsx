@@ -1,16 +1,17 @@
 import { useForm } from "react-hook-form";
-import { useCart } from "@/context/CartContext";
+import { DELIVERY_ZONES, useCart } from "@/context/CartContext";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { formatPrice } from "@/data/products";
 import { Select } from "@/components/ui/select";
 import { SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { Clock, MapPin, CreditCard, Banknote, Phone, User } from "lucide-react";
 
 export default function Checkout() {
-  const { clear } = useCart();
+  const { clear, items, totalPrice, deliveryMethod, deliveryZone, deliveryFee, grandTotal } = useCart();
   const navigate = useNavigate();
   const {
     register,
@@ -33,6 +34,8 @@ export default function Checkout() {
     navigate("/thank-you");
   };
 
+  const zoneName = DELIVERY_ZONES.find((z) => z.id === deliveryZone)?.name ?? "—";
+
   return (
     <div className="py-12 md:py-20">
       <div className="container max-w-4xl mx-auto">
@@ -40,6 +43,23 @@ export default function Checkout() {
           Оформлення замовлення
         </h1>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <div className="rounded-xl border bg-secondary/30 p-4 space-y-2">
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Товари</span>
+              <span>{formatPrice(totalPrice)}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">
+                {deliveryMethod === "pickup" ? "Самовивіз" : `Доставка (${zoneName})`}
+              </span>
+              <span>{deliveryMethod === "pickup" ? "0 ₴" : formatPrice(deliveryFee)}</span>
+            </div>
+            <div className="flex justify-between items-baseline pt-1">
+              <span className="font-display font-bold">Разом до оплати</span>
+              <span className="font-display text-2xl font-extrabold">{formatPrice(grandTotal)}</span>
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <Label htmlFor="name">Ваше ім'я *</Label>
@@ -69,11 +89,13 @@ export default function Checkout() {
           </div>
 
           <div>
-            <Label htmlFor="address">Адреса доставки *</Label>
+            <Label htmlFor="address">
+              {deliveryMethod === "pickup" ? "Адреса (не обов'язково для самовивозу)" : "Адреса доставки *"}
+            </Label>
             <Input
               id="address"
               placeholder="Вулиця, будинок, квартира, під’їзд, код домофонu"
-              {...register("address", { required: "Обов'язкове поле" })}
+              {...register("address", { required: deliveryMethod === "delivery" ? "Обов'язкове поле" : false })}
             />
             {errors.address && <p className="text-sm text-destructive">{errors.address.message}</p>}
           </div>

@@ -5,7 +5,7 @@ import heroImg from "@/assets/hero-sushi.jpg";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
 import { Carousel, CarouselApi, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import { categories, popularProducts } from "@/data/products";
+import { useCatalog } from "@/hooks/useCatalog";
 
 const features = [
   { icon: Truck, title: "Швидка доставка", text: "Доставляємо замовлення від 45 хвилин" },
@@ -15,6 +15,7 @@ const features = [
 ];
 
 export default function Home() {
+  const { categories, popularProducts } = useCatalog();
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);

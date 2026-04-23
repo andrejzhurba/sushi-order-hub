@@ -38,7 +38,7 @@ import img3_14 from "@/assets/image-3 (14).png";
 import img4_14 from "@/assets/image-4 (14).png";
 import img5_10 from "@/assets/image-5 (10).png";
 
-export type CategorySlug = "roli" | "seti" | "gunkani" | "zapecheni" | "supy" | "napoyi";
+export type CategorySlug = string;
 
 export interface Category {
   slug: CategorySlug;

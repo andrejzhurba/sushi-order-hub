@@ -1,13 +1,24 @@
 import { useNavigate } from "react-router-dom";
 import { Minus, Plus, ShoppingBag, X } from "lucide-react";
-import { useCart } from "@/context/CartContext";
+import { DELIVERY_ZONES, useCart } from "@/context/CartContext";
 import { formatPrice } from "@/data/products";
 import { Button } from "@/components/ui/button";
 
-const FREE_DELIVERY_FROM = 45;
-
 export function CartDrawer() {
-  const { items, isOpen, setOpen, setQty, remove, totalPrice, totalQty, clear } = useCart();
+  const {
+    items,
+    isOpen,
+    setOpen,
+    setQty,
+    totalPrice,
+    totalQty,
+    deliveryMethod,
+    setDeliveryMethod,
+    deliveryZone,
+    setDeliveryZone,
+    deliveryFee,
+    grandTotal,
+  } = useCart();
   const navigate = useNavigate();
 
   const checkout = () => {
@@ -74,15 +85,59 @@ export function CartDrawer() {
 
         {items.length > 0 && (
           <footer className="border-t p-5 space-y-4 bg-secondary/40">
+            <div className="space-y-3">
+              <p className="text-sm font-semibold">Спосіб доставки</p>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => setDeliveryMethod("pickup")}
+                  className={`h-10 rounded-lg text-sm font-semibold border transition-colors ${
+                    deliveryMethod === "pickup"
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border bg-background hover:border-primary/40"
+                  }`}
+                >
+                  Самовивіз
+                </button>
+                <button
+                  onClick={() => setDeliveryMethod("delivery")}
+                  className={`h-10 rounded-lg text-sm font-semibold border transition-colors ${
+                    deliveryMethod === "delivery"
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border bg-background hover:border-primary/40"
+                  }`}
+                >
+                  Доставка
+                </button>
+              </div>
+              {deliveryMethod === "delivery" && (
+                <label className="block">
+                  <span className="text-xs text-muted-foreground">Район доставки</span>
+                  <select
+                    value={deliveryZone}
+                    onChange={(e) => setDeliveryZone(e.target.value)}
+                    className="mt-1 h-10 w-full rounded-lg border border-border bg-background px-3 text-sm"
+                  >
+                    {DELIVERY_ZONES.map((zone) => (
+                      <option key={zone.id} value={zone.id}>
+                        {zone.name} (+{formatPrice(zone.fee)})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </div>
+
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Товари</span>
+              <span className="font-semibold">{formatPrice(totalPrice)}</span>
+            </div>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">Доставка</span>
-              <span className="font-semibold">
-                {totalPrice >= FREE_DELIVERY_FROM ? "Безкоштовно" : `від ${FREE_DELIVERY_FROM} ₴`}
-              </span>
+              <span className="font-semibold">{deliveryMethod === "pickup" ? "Самовивіз (0 ₴)" : formatPrice(deliveryFee)}</span>
             </div>
             <div className="flex justify-between items-baseline">
               <span className="font-display text-lg font-bold">Разом</span>
-              <span className="font-display text-2xl font-extrabold">{formatPrice(totalPrice)}</span>
+              <span className="font-display text-2xl font-extrabold">{formatPrice(grandTotal)}</span>
             </div>
             <Button onClick={checkout} variant="hero" size="lg" className="w-full">
               Оформити замовлення ({totalQty})

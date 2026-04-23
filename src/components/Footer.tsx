@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { Instagram, Send, Facebook, Phone, Clock, MapPin, Mail } from "lucide-react";
 import { Logo } from "./Logo";
-import { categories } from "@/data/products";
+import { useCatalog } from "@/hooks/useCatalog";
 
 export function Footer() {
+  const { categories } = useCatalog();
   return (
     <footer className="bg-surface-dark text-surface-dark-foreground">
       <div className="container py-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">

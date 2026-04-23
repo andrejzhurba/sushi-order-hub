@@ -1,11 +1,12 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { categories, products, CategorySlug } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
+import { useCatalog } from "@/hooks/useCatalog";
 
 export default function Menu() {
+  const { categories, products } = useCatalog();
   const [params, setParams] = useSearchParams();
-  const active = (params.get("cat") as CategorySlug | null) ?? "all";
+  const active = params.get("cat") ?? "all";
 
   const filtered = useMemo(
     () => (active === "all" ? products : products.filter((p) => p.category === active)),
