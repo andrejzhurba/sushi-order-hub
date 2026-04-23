@@ -4,6 +4,21 @@ import gunkan from "@/assets/cat-gunkan.jpg";
 import baked from "@/assets/cat-baked.jpg";
 import soups from "@/assets/cat-soups.jpg";
 import drinks from "@/assets/cat-drinks.jpg";
+import img1_1 from "@/assets/image-1 (1).png";
+import img1_8 from "@/assets/image-1 (8).png";
+import img1 from "@/assets/image-1.png";
+import img2_1 from "@/assets/image-2 (1).png";
+import img2_8 from "@/assets/image-2 (8).png";
+import img2 from "@/assets/image-2.png";
+import img3_1 from "@/assets/image-3 (1).png";
+import img3_8 from "@/assets/image-3 (8).png";
+import img3 from "@/assets/image-3.png";
+import img4_1 from "@/assets/image-4 (1).png";
+import img4_8 from "@/assets/image-4 (8).png";
+import img4 from "@/assets/image-4.png";
+import img5_1 from "@/assets/image-5 (1).png";
+import img5_8 from "@/assets/image-5 (8).png";
+import img5 from "@/assets/image-5.png";
 
 export type CategorySlug = "roli" | "seti" | "gunkani" | "zapecheni" | "supy" | "napoyi";
 
@@ -41,6 +56,24 @@ const categoryImage: Record<CategorySlug, string> = {
   zapecheni: baked,
   supy: soups,
   napoyi: drinks,
+};
+
+const rollImages: Record<string, string> = {
+  "Манго рол": img1_1,
+  "Канада": img1_8,
+  "Аляска": img1,
+  "Бостон": img2_1,
+  "Чікаго": img2_8,
+  "Майамі": img2,
+  "Токіо": img3_1,
+  "Кіото": img3_8,
+  "Осака": img3,
+  "Сакура": img4_1,
+  "Унагі рол": img4_8,
+  "Вегетаріанський": img4,
+  "Спайсі тунець": img5_1,
+  "Спайсі лосось": img5_8,
+  "Спайсі краб": img5,
 };
 
 // ~100 demo products. Easy to edit later from admin/Woo.
@@ -143,7 +176,7 @@ const raw: Array<Omit<Product, "id" | "image"> & { image?: string }> = [
 export const products: Product[] = raw.map((p, i) => ({
   ...p,
   id: `${p.category}-${i + 1}`,
-  image: p.image ?? categoryImage[p.category],
+  image: p.image ?? (p.category === "roli" && rollImages[p.name] ? rollImages[p.name] : categoryImage[p.category]),
 }));
 
 export const popularProducts = products.filter((p) => p.popular);
