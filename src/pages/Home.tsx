@@ -136,9 +136,6 @@ export default function Home() {
                 <img src={c.image} alt={c.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4">
-                  <div className="h-12 w-12 rounded-full bg-white flex items-center justify-center shadow-md">
-                    <span className="h-5 w-5 rounded-full border-[3px] border-primary" />
-                  </div>
                   <span className="font-display font-bold text-white text-sm md:text-base text-center">{c.name}</span>
                 </div>
               </Link>
