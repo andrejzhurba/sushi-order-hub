@@ -32,6 +32,11 @@ import img2_13 from "@/assets/image-2 (13).png";
 import img3_13 from "@/assets/image-3 (13).png";
 import img4_13 from "@/assets/image-4 (13).png";
 import img5_9 from "@/assets/image-5 (9).png";
+import img1_14 from "@/assets/image-1 (14).png";
+import img2_14 from "@/assets/image-2 (14).png";
+import img3_14 from "@/assets/image-3 (14).png";
+import img4_14 from "@/assets/image-4 (14).png";
+import img5_10 from "@/assets/image-5 (10).png";
 
 export type CategorySlug = "roli" | "seti" | "gunkani" | "zapecheni" | "supy" | "napoyi";
 
@@ -103,6 +108,11 @@ const setImages: Record<string, string> = {
   "Сет Лосось": img5_9,
   "Темпура сет": img1_13,
   "Каліфорнія сет": img2_13,
+  "Драгон сет": img3_14,
+  "Гранд сет": img4_14,
+  "Майстер сет": img5_10,
+  "Веган сет": img1_14,
+  "Спайсі сет": img2_14,
 };
 
 // ~100 demo products. Easy to edit later from admin/Woo.
