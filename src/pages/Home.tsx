@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Truck, Leaf, CreditCard, Gift, ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useState } from "react";
 import heroImg from "@/assets/hero-sushi.jpg";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
+import { Carousel, CarouselApi, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { categories, popularProducts } from "@/data/products";
 
 const features = [
@@ -14,10 +15,26 @@ const features = [
 ];
 
 export default function Home() {
-  const scroller = useRef<HTMLDivElement>(null);
-  const scroll = (dir: 1 | -1) => {
-    scroller.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
-  };
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  useEffect(() => {
+    if (!carouselApi) return;
+
+    const updateButtons = () => {
+      setCanScrollPrev(carouselApi.canScrollPrev());
+      setCanScrollNext(carouselApi.canScrollNext());
+    };
+
+    updateButtons();
+    carouselApi.on("select", updateButtons);
+    carouselApi.on("reInit", updateButtons);
+    return () => {
+      carouselApi.off("select", updateButtons);
+      carouselApi.off("reInit", updateButtons);
+    };
+  }, [carouselApi]);
 
   return (
     <>
@@ -61,25 +78,41 @@ export default function Home() {
               <span className="block h-1 w-16 bg-primary mt-3 rounded-full" />
             </div>
             <div className="hidden md:flex gap-2">
-              <button onClick={() => scroll(-1)} aria-label="Прокрутити вліво" className="h-11 w-11 rounded-full border border-border hover:border-primary hover:text-primary transition-colors flex items-center justify-center">
+              <button
+                onClick={() => carouselApi?.scrollPrev()}
+                disabled={!canScrollPrev}
+                aria-label="Прокрутити вліво"
+                className="h-11 w-11 rounded-full border border-border hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+              >
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <button onClick={() => scroll(1)} aria-label="Прокрутити вправо" className="h-11 w-11 rounded-full border border-border hover:border-primary hover:text-primary transition-colors flex items-center justify-center">
+              <button
+                onClick={() => carouselApi?.scrollNext()}
+                disabled={!canScrollNext}
+                aria-label="Прокрутити вправо"
+                className="h-11 w-11 rounded-full border border-border hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+              >
                 <ChevronRight className="h-5 w-5" />
               </button>
             </div>
           </div>
 
-          <div
-            ref={scroller}
-            className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory -mx-4 px-4 pb-2"
+          <Carousel
+            setApi={setCarouselApi}
+            opts={{ align: "start", containScroll: "trimSnaps", dragFree: false }}
+            className="w-full"
           >
-            {popularProducts.map((p) => (
-              <div key={p.id} className="snap-start shrink-0 w-[260px] md:w-[280px]">
-                <ProductCard product={p} />
-              </div>
-            ))}
-          </div>
+            <CarouselContent className="ml-0 gap-4 md:gap-6 pb-3">
+              {popularProducts.map((p) => (
+                <CarouselItem
+                  key={p.id}
+                  className="pl-0 basis-[85%] sm:basis-[48%] md:basis-[31%] lg:basis-[calc((100%-4.5rem)/4)]"
+                >
+                  <ProductCard product={p} className="h-full w-full" />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </div>
       </section>
 
