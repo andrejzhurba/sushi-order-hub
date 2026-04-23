@@ -106,7 +106,7 @@ export default function Home() {
               {popularProducts.map((p) => (
                 <CarouselItem
                   key={p.id}
-                  className="pl-0 basis-[85%] sm:basis-[48%] md:basis-[31%] lg:basis-[calc((100%-4.5rem)/4)]"
+                  className="pl-0 basis-full sm:basis-[48%] md:basis-[31%] lg:basis-[calc((100%-4.5rem)/4)]"
                 >
                   <ProductCard product={p} className="h-full w-full" />
                 </CarouselItem>
