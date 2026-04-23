@@ -11,6 +11,7 @@ import Delivery from "./pages/Delivery";
 import About from "./pages/About";
 import Contacts from "./pages/Contacts";
 import ThankYou from "./pages/ThankYou";
+import Checkout from "./pages/Checkout";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
               <Route path="/delivery" element={<Delivery />} />
               <Route path="/about" element={<About />} />
               <Route path="/contacts" element={<Contacts />} />
+              <Route path="/checkout" element={<Checkout />} />
               <Route path="/thank-you" element={<ThankYou />} />
             </Route>
             <Route path="*" element={<NotFound />} />

@@ -12,8 +12,7 @@ export function CartDrawer() {
 
   const checkout = () => {
     setOpen(false);
-    clear();
-    navigate("/thank-you");
+    navigate("/checkout");
   };
 
   return (
